@@ -271,4 +271,390 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('scroll', scrollActive);
+
+    // ==========================================
+    // BIBLE READER INTERACTIVE LOGIC
+    // ==========================================
+    const bibleNavBtn = document.getElementById('bible-nav-link');
+    const bibleHeaderBtn = document.getElementById('bible-header-btn');
+    const bibleModal = document.getElementById('bible-modal');
+    const bibleModalCloseBtn = document.getElementById('bible-modal-close-btn');
+    const bibleModalOverlay = document.getElementById('bible-modal-overlay');
+    
+    const bibleBookSelect = document.getElementById('bible-book-select');
+    const bibleChapterSelect = document.getElementById('bible-chapter-select');
+    const bibleSearchInput = document.getElementById('bible-search-input');
+    const bibleSearchBtn = document.getElementById('bible-search-btn');
+    const bibleBackToReader = document.getElementById('bible-back-to-reader');
+    
+    const bibleVersesContainer = document.getElementById('bible-verses-container');
+    const bibleSearchResultsContainer = document.getElementById('bible-search-results-container');
+    const bibleReaderView = document.getElementById('bible-reader-view');
+    const bibleSearchView = document.getElementById('bible-search-view');
+    
+    const bibleCurrentTitle = document.getElementById('bible-current-title');
+    const bibleLoadingIndicator = document.getElementById('bible-loading-indicator');
+    const biblePrevChapterBtn = document.getElementById('bible-prev-chapter-btn');
+    const bibleNextChapterBtn = document.getElementById('bible-next-chapter-btn');
+    const searchResultsMeta = document.getElementById('search-results-meta');
+
+    let bibleXmlDoc = null;
+    let booksData = []; // Array of { number, name, chaptersCount, node }
+
+    // Open/Close bible modal
+    const openBibleModal = () => {
+        bibleModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        
+        // Load XML if not loaded
+        if (!bibleXmlDoc) {
+            loadBibleXml();
+        }
+    };
+
+    const closeBibleModal = () => {
+        bibleModal.setAttribute('aria-hidden', 'true');
+        if (!navMenu.classList.contains('open')) {
+            document.body.style.overflow = '';
+        }
+    };
+
+    if (bibleNavBtn) {
+        bibleNavBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openBibleModal();
+        });
+    }
+
+    if (bibleHeaderBtn) {
+        bibleHeaderBtn.addEventListener('click', openBibleModal);
+    }
+    
+    if (bibleModalCloseBtn) {
+        bibleModalCloseBtn.addEventListener('click', closeBibleModal);
+    }
+    
+    if (bibleModalOverlay) {
+        bibleModalOverlay.addEventListener('click', closeBibleModal);
+    }
+
+    // Fetch and parse the XML Bible
+    const loadBibleXml = async () => {
+        try {
+            bibleLoadingIndicator.style.display = 'flex';
+            bibleReaderView.classList.add('hidden');
+            bibleSearchView.classList.add('hidden');
+
+            const response = await fetch('Reina-Valera-1960.xml');
+            if (!response.ok) {
+                throw new Error('No se pudo cargar el archivo XML de la Biblia.');
+            }
+            const text = await response.text();
+            
+            const parser = new DOMParser();
+            bibleXmlDoc = parser.parseFromString(text, 'application/xml');
+            
+            // Check for parsing errors
+            const parserError = bibleXmlDoc.querySelector('parsererror');
+            if (parserError) {
+                throw new Error('Error al parsear el XML de la Biblia.');
+            }
+
+            // Extract books info
+            const bookNodes = bibleXmlDoc.querySelectorAll('BIBLEBOOK');
+            booksData = Array.from(bookNodes).map(node => {
+                const chapters = node.querySelectorAll('CHAPTER');
+                return {
+                    number: parseInt(node.getAttribute('bnumber')),
+                    name: node.getAttribute('bname'),
+                    chaptersCount: chapters.length,
+                    node: node
+                };
+            });
+
+            // Populate Book selector
+            bibleBookSelect.innerHTML = '';
+            booksData.forEach(book => {
+                const option = document.createElement('option');
+                option.value = book.number;
+                option.textContent = book.name;
+                bibleBookSelect.appendChild(option);
+            });
+
+            // Select Genesis (book 1) by default
+            bibleBookSelect.value = 1;
+            updateChaptersSelect(1);
+            bibleChapterSelect.value = 1;
+            
+            // Render Genesis 1
+            renderChapter(1, 1);
+
+            // Hide loading indicator
+            bibleLoadingIndicator.style.display = 'none';
+            bibleReaderView.classList.remove('hidden');
+        } catch (error) {
+            console.error(error);
+            bibleLoadingIndicator.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-red)" stroke-width="2" style="width: 48px; height: 48px; margin: 0 auto;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p style="color: var(--accent-red); font-weight: 600; margin-top: 1rem;">Error al cargar la Biblia.</p>
+                <p style="font-size: 0.9rem;">${error.message}</p>
+                <button class="btn btn-secondary btn-sm" id="bible-retry-btn" style="margin-top: 1rem;">Reintentar</button>
+            `;
+            const retryBtn = document.getElementById('bible-retry-btn');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', loadBibleXml);
+            }
+        }
+    };
+
+    // Update chapters select dropdown
+    const updateChaptersSelect = (bookNum) => {
+        const book = booksData.find(b => b.number === parseInt(bookNum));
+        if (!book) return;
+
+        bibleChapterSelect.innerHTML = '';
+        for (let i = 1; i <= book.chaptersCount; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = `Capítulo ${i}`;
+            bibleChapterSelect.appendChild(option);
+        }
+    };
+
+    // Render selected chapter
+    const renderChapter = (bookNum, chapterNum) => {
+        if (!bibleXmlDoc) return;
+
+        bookNum = parseInt(bookNum);
+        chapterNum = parseInt(chapterNum);
+
+        const book = booksData.find(b => b.number === bookNum);
+        if (!book) return;
+
+        const chapterNode = book.node.querySelector(`CHAPTER[cnumber="${chapterNum}"]`);
+        if (!chapterNode) return;
+
+        // Clear search view, show reader
+        bibleSearchView.classList.add('hidden');
+        bibleReaderView.classList.remove('hidden');
+
+        bibleCurrentTitle.textContent = `${book.name} ${chapterNum}`;
+
+        bibleVersesContainer.innerHTML = '';
+        const verseNodes = chapterNode.querySelectorAll('VERS');
+        
+        verseNodes.forEach(verse => {
+            const vnum = verse.getAttribute('vnumber');
+            const vtext = verse.textContent;
+
+            const block = document.createElement('span');
+            block.className = 'verse-block';
+            block.id = `v-${bookNum}-${chapterNum}-${vnum}`;
+            block.innerHTML = `<span class="verse-num">${vnum}</span><span class="verse-text">${vtext}</span> `;
+            bibleVersesContainer.appendChild(block);
+        });
+
+        // Update footer buttons state
+        updateNavigationButtons(bookNum, chapterNum);
+
+        // Scroll reader body to top
+        document.querySelector('.bible-modal-body').scrollTop = 0;
+    };
+
+    const updateNavigationButtons = (bookNum, chapterNum) => {
+        // Prev button state
+        if (bookNum === 1 && chapterNum === 1) {
+            biblePrevChapterBtn.disabled = true;
+            biblePrevChapterBtn.style.opacity = '0.5';
+        } else {
+            biblePrevChapterBtn.disabled = false;
+            biblePrevChapterBtn.style.opacity = '1';
+        }
+
+        // Next button state
+        const lastBook = booksData[booksData.length - 1];
+        if (bookNum === lastBook.number && chapterNum === lastBook.chaptersCount) {
+            bibleNextChapterBtn.disabled = true;
+            bibleNextChapterBtn.style.opacity = '0.5';
+        } else {
+            bibleNextChapterBtn.disabled = false;
+            bibleNextChapterBtn.style.opacity = '1';
+        }
+    };
+
+    // Listeners for selectors
+    bibleBookSelect.addEventListener('change', (e) => {
+        const bookNum = e.target.value;
+        updateChaptersSelect(bookNum);
+        renderChapter(bookNum, 1);
+    });
+
+    bibleChapterSelect.addEventListener('change', (e) => {
+        const bookNum = bibleBookSelect.value;
+        const chapterNum = e.target.value;
+        renderChapter(bookNum, chapterNum);
+    });
+
+    // Prev / Next Chapter Handlers
+    biblePrevChapterBtn.addEventListener('click', () => {
+        let bookNum = parseInt(bibleBookSelect.value);
+        let chapterNum = parseInt(bibleChapterSelect.value);
+
+        if (chapterNum > 1) {
+            chapterNum--;
+        } else if (bookNum > 1) {
+            bookNum--;
+            const prevBook = booksData.find(b => b.number === bookNum);
+            chapterNum = prevBook.chaptersCount;
+            bibleBookSelect.value = bookNum;
+            updateChaptersSelect(bookNum);
+        } else {
+            return; // Start of Bible
+        }
+
+        bibleChapterSelect.value = chapterNum;
+        renderChapter(bookNum, chapterNum);
+    });
+
+    bibleNextChapterBtn.addEventListener('click', () => {
+        let bookNum = parseInt(bibleBookSelect.value);
+        let chapterNum = parseInt(bibleChapterSelect.value);
+
+        const currentBook = booksData.find(b => b.number === bookNum);
+
+        if (chapterNum < currentBook.chaptersCount) {
+            chapterNum++;
+        } else if (bookNum < booksData.length) {
+            bookNum++;
+            chapterNum = 1;
+            bibleBookSelect.value = bookNum;
+            updateChaptersSelect(bookNum);
+        } else {
+            return; // End of Bible
+        }
+
+        bibleChapterSelect.value = chapterNum;
+        renderChapter(bookNum, chapterNum);
+    });
+
+    // Search Feature
+    const performSearch = () => {
+        const query = bibleSearchInput.value.trim();
+        if (query.length < 3) {
+            alert('Por favor introduce una palabra de al menos 3 caracteres.');
+            return;
+        }
+
+        if (!bibleXmlDoc) return;
+
+        bibleReaderView.classList.add('hidden');
+        bibleSearchView.classList.remove('hidden');
+        bibleSearchResultsContainer.innerHTML = '';
+        searchResultsMeta.textContent = 'Buscando...';
+
+        const results = [];
+        const queryRegExp = new RegExp(`(${query})`, 'gi');
+
+        // Loop over all books, chapters, verses
+        booksData.forEach(book => {
+            const chapterNodes = book.node.querySelectorAll('CHAPTER');
+            chapterNodes.forEach(chapter => {
+                const cnum = chapter.getAttribute('cnumber');
+                const verseNodes = chapter.querySelectorAll('VERS');
+                verseNodes.forEach(verse => {
+                    const vnum = verse.getAttribute('vnumber');
+                    const vtext = verse.textContent;
+
+                    if (vtext.toLowerCase().includes(query.toLowerCase())) {
+                        results.push({
+                            bookNum: book.number,
+                            bookName: book.name,
+                            chapterNum: cnum,
+                            verseNum: vnum,
+                            text: vtext
+                        });
+                    }
+                });
+            });
+        });
+
+        searchResultsMeta.textContent = `Se encontraron ${results.length} resultados para "${query}".`;
+
+        if (results.length === 0) {
+            bibleSearchResultsContainer.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--text-muted);">No se encontraron coincidencias.</div>';
+            return;
+        }
+
+        // Limit to first 200 matches for performance
+        const displayedResults = results.slice(0, 200);
+        if (results.length > 200) {
+            searchResultsMeta.textContent += ' Mostrando los primeros 200 resultados.';
+        }
+
+        displayedResults.forEach(res => {
+            const item = document.createElement('div');
+            item.className = 'search-result-item';
+            
+            // Highlight search query
+            const highlightedText = res.text.replace(queryRegExp, '<mark>$1</mark>');
+
+            item.innerHTML = `
+                <span class="result-ref">${res.bookName} ${res.chapterNum}:${res.verseNum}</span>
+                <p class="result-text">${highlightedText}</p>
+            `;
+
+            // Clicking search result navigates to it
+            item.addEventListener('click', () => {
+                bibleBookSelect.value = res.bookNum;
+                updateChaptersSelect(res.bookNum);
+                bibleChapterSelect.value = res.chapterNum;
+                renderChapter(res.bookNum, res.chapterNum);
+                
+                // Highlight and scroll to specific verse
+                setTimeout(() => {
+                    const verseEl = document.getElementById(`v-${res.bookNum}-${res.chapterNum}-${res.verseNum}`);
+                    if (verseEl) {
+                        verseEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        // Add temporary pulse animation
+                        verseEl.style.backgroundColor = 'rgba(var(--primary-color-rgb), 0.15)';
+                        verseEl.style.borderRadius = '4px';
+                        verseEl.style.padding = '0.2rem';
+                        setTimeout(() => {
+                            verseEl.style.backgroundColor = 'transparent';
+                            verseEl.style.transition = 'background-color 2s ease';
+                        }, 3000);
+                    }
+                }, 300);
+            });
+
+            bibleSearchResultsContainer.appendChild(item);
+        });
+
+        // Scroll search view to top
+        document.querySelector('.bible-modal-body').scrollTop = 0;
+    };
+
+    // Search events
+    bibleSearchBtn.addEventListener('click', performSearch);
+    bibleSearchInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            performSearch();
+        }
+    });
+
+    bibleBackToReader.addEventListener('click', () => {
+        bibleSearchView.classList.add('hidden');
+        bibleReaderView.classList.remove('hidden');
+    });
+
+    // Close on ESC key
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bibleModal.getAttribute('aria-hidden') === 'false') {
+            closeBibleModal();
+        }
+    });
 });

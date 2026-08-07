@@ -31,6 +31,7 @@
                 <a href="#predicas" class="nav-link">Prédicas</a>
                 <a href="#blog" class="nav-link">Estudios</a>
                 <a href="#recursos" class="nav-link">Recursos</a>
+                <a href="#" class="nav-link" id="bible-nav-link">Biblia</a>
                 <a href="#contacto" class="nav-link">Contacto</a>
             </nav>
 
@@ -53,6 +54,7 @@
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
+                <button class="btn btn-secondary btn-sm hide-mobile" id="bible-header-btn">Leer Biblia</button>
                 <a href="#contacto" class="btn btn-primary btn-sm hide-mobile">Comenzar hoy</a>
                 
                 <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Abrir menú">
@@ -481,6 +483,100 @@
                     <a href="#" class="btn btn-secondary" id="modal-download-notes">Notas del Sermón (PDF)</a>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Bible Modal Reader -->
+    <div class="modal bible-modal" id="bible-modal" aria-hidden="true" role="dialog">
+        <div class="modal-overlay" id="bible-modal-overlay"></div>
+        <div class="bible-modal-content">
+            <header class="bible-modal-header">
+                <div class="bible-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        <path d="M12 6v8" />
+                        <path d="M10 8h4" />
+                    </svg>
+                    <h3>La Santa Biblia</h3>
+                </div>
+                
+                <div class="bible-selectors">
+                    <div class="select-wrapper">
+                        <select id="bible-book-select" aria-label="Seleccionar libro">
+                            <option value="">Cargando libros...</option>
+                        </select>
+                    </div>
+                    <div class="select-wrapper">
+                        <select id="bible-chapter-select" aria-label="Seleccionar capítulo">
+                            <option value="">Capítulo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bible-search-box">
+                    <input type="text" id="bible-search-input" placeholder="Buscar palabra...">
+                    <button id="bible-search-btn" aria-label="Buscar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+                
+                <button class="modal-close" id="bible-modal-close-btn" aria-label="Cerrar Biblia">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </header>
+            
+            <div class="bible-modal-body">
+                <!-- Loading State -->
+                <div class="bible-loading" id="bible-loading-indicator">
+                    <div class="spinner"></div>
+                    <p>Cargando la Biblia Reina-Valera 1960...</p>
+                </div>
+                
+                <!-- Bible Text Viewer -->
+                <div class="bible-reader-view" id="bible-reader-view">
+                    <div class="bible-title-area">
+                        <h2 id="bible-current-title">Génesis 1</h2>
+                    </div>
+                    <div class="bible-verses" id="bible-verses-container">
+                        <!-- Verses will be loaded here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Bible Search Results Viewer -->
+                <div class="bible-search-view hidden" id="bible-search-view">
+                    <div class="bible-title-area">
+                        <h2>Resultados de búsqueda</h2>
+                        <button class="btn btn-secondary btn-sm" id="bible-back-to-reader">Volver a la lectura</button>
+                    </div>
+                    <div class="search-results-meta" id="search-results-meta">Se encontraron 0 resultados.</div>
+                    <div class="bible-search-results" id="bible-search-results-container">
+                        <!-- Search results will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="bible-modal-footer">
+                <button class="btn btn-secondary btn-sm" id="bible-prev-chapter-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Capítulo Anterior</span>
+                </button>
+                <span class="bible-version-lbl">Reina-Valera 1960 (RVR1960)</span>
+                <button class="btn btn-secondary btn-sm" id="bible-next-chapter-btn">
+                    <span>Capítulo Siguiente</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </footer>
         </div>
     </div>
 
