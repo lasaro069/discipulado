@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal de discipulado bíblico, recursos teológicos y sermones en video y audio. Crece espiritualmente y profundiza en tu fe.">
+    <title>Discipulado Bíblico & Prédicas | Crecimiento Espiritual</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="main-header" id="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo" id="logo-link">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    <path d="M12 6v8" />
+                    <path d="M10 8h4" />
+                </svg>
+                <span>Discipulado<span class="text-gradient">Bíblico</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#predicas" class="nav-link">Prédicas</a>
+                <a href="#blog" class="nav-link">Estudios</a>
+                <a href="#recursos" class="nav-link">Recursos</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Cambiar tema">
+                    <!-- Sun icon -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon icon -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <a href="#contacto" class="btn btn-primary btn-sm hide-mobile">Comenzar hoy</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="inicio">
+            <div class="hero-bg-accent"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge">Crecer • Estudiar • Compartir</span>
+                    <h1 class="hero-title">Profundiza en la <span class="text-gradient">Palabra</span> que Transforma Vidas</h1>
+                    <p class="hero-subtitle">Descubre estudios bíblicos rigurosos, prédicas inspiradoras y una comunidad comprometida con el discipulado intencional y la sana doctrina.</p>
+                    <div class="hero-actions">
+                        <a href="#predicas" class="btn btn-primary">Ver Prédicas</a>
+                        <a href="#blog" class="btn btn-secondary">Explorar Estudios</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">50+</span>
+                            <span class="stat-label">Sermones en Audio/Video</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">12</span>
+                            <span class="stat-label">Series de Estudio</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Doctrina Bíblica</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card-display">
+                    <!-- Premium Glass Card overlaying background details -->
+                    <div class="featured-card">
+                        <div class="featured-card-header">
+                            <span class="tag tag-live">Última Prédica</span>
+                            <span class="date">Agosto 2026</span>
+                        </div>
+                        <h3 class="featured-card-title">Caminando por Fe en Tiempos Inciertos</h3>
+                        <p class="featured-card-excerpt">Un estudio profundo de Hebreos 11 y cómo aplicar la confianza absoluta en la soberanía de Dios ante los retos del mundo contemporáneo.</p>
+                        <div class="featured-card-meta">
+                            <div class="author-info">
+                                <div class="author-avatar">P</div>
+                                <div>
+                                    <span class="author-name">Pastor David Gómez</span>
+                                    <span class="author-role">Predicador Principal</span>
+                                </div>
+                            </div>
+                            <button class="play-btn-circle" id="hero-play-btn" data-sermon="1" aria-label="Reproducir sermón">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sermons / Predicas Section -->
+        <section class="predicas-section" id="predicas">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Predicación Expositiva</span>
+                    <h2 class="section-title">Nuestras Últimas Prédicas</h2>
+                    <p class="section-subtitle">Sermones y series completas estructuradas para el crecimiento y estudio sistemático de las Escrituras.</p>
+                    
+                    <div class="filter-container">
+                        <button class="filter-btn active" data-filter="all">Todas</button>
+                        <button class="filter-btn" data-filter="vida-cristiana">Vida Cristiana</button>
+                        <button class="filter-btn" data-filter="teologia">Teología</button>
+                        <button class="filter-btn" data-filter="evangelios">Evangelios</button>
+                    </div>
+                </div>
+
+                <div class="sermons-grid" id="sermons-grid">
+                    <!-- Sermon Card 1 -->
+                    <article class="sermon-card" data-category="vida-cristiana">
+                        <div class="sermon-img-wrapper">
+                            <div class="sermon-badge-overlay">Serie: Colosenses</div>
+                            <button class="play-overlay-btn" data-sermon="1" aria-label="Escuchar prédica">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <div class="sermon-body">
+                            <div class="sermon-meta">
+                                <span class="sermon-tag-lbl">Vida Cristiana</span>
+                                <span class="sermon-date">02 Ago, 2026</span>
+                            </div>
+                            <h3 class="sermon-title">Caminando por Fe en Tiempos Inciertos</h3>
+                            <p class="sermon-desc">Un análisis sobre cómo la fe descrita en Hebreos 11 sostiene al creyente en medio de pruebas modernas.</p>
+                            <div class="sermon-footer">
+                                <span class="sermon-speaker">Pastor David Gómez</span>
+                                <span class="sermon-duration">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg> 42 min
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sermon Card 2 -->
+                    <article class="sermon-card" data-category="teologia">
+                        <div class="sermon-img-wrapper">
+                            <div class="sermon-badge-overlay">Doctrina</div>
+                            <button class="play-overlay-btn" data-sermon="2" aria-label="Escuchar prédica">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <div class="sermon-body">
+                            <div class="sermon-meta">
+                                <span class="sermon-tag-lbl">Teología</span>
+                                <span class="sermon-date">26 Jul, 2026</span>
+                            </div>
+                            <h3 class="sermon-title">La Soberanía de Dios y el Sufrimiento</h3>
+                            <p class="sermon-desc">Explorando el libro de Job para encontrar esperanza y consuelo bajo el sabio gobierno y propósito de Dios.</p>
+                            <div class="sermon-footer">
+                                <span class="sermon-speaker">Dr. Mateo Rojas</span>
+                                <span class="sermon-duration">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg> 55 min
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sermon Card 3 -->
+                    <article class="sermon-card" data-category="evangelios">
+                        <div class="sermon-img-wrapper">
+                            <div class="sermon-badge-overlay">Evangelio de Juan</div>
+                            <button class="play-overlay-btn" data-sermon="3" aria-label="Escuchar prédica">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
+                        </div>
+                        <div class="sermon-body">
+                            <div class="sermon-meta">
+                                <span class="sermon-tag-lbl">Evangelios</span>
+                                <span class="sermon-date">19 Jul, 2026</span>
+                            </div>
+                            <h3 class="sermon-title">El Pan de Vida que Sacia el Alma</h3>
+                            <p class="sermon-desc">Estudio exegético de Juan 6, examinando las implicaciones de Jesús como el único sustento espiritual eterno.</p>
+                            <div class="sermon-footer">
+                                <span class="sermon-speaker">Pastor David Gómez</span>
+                                <span class="sermon-duration">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg> 38 min
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discipleship Blog Section -->
+        <section class="blog-section" id="blog">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Artículos de Crecimiento</span>
+                    <h2 class="section-title">Estudios y Discipulado</h2>
+                    <p class="section-subtitle">Recursos prácticos escritos para profundizar en la lectura bíblica diaria y el discipulado personal.</p>
+                </div>
+
+                <div class="blog-grid">
+                    <!-- Post 1 -->
+                    <article class="post-card">
+                        <div class="post-body">
+                            <div class="post-meta">
+                                <span class="post-category">Estudio Bíblico</span>
+                                <span class="post-read-time">5 min lectura</span>
+                            </div>
+                            <h3 class="post-title"><a href="#" class="post-link">Cómo Leer la Biblia con un Enfoque Expositivo y Devocional</a></h3>
+                            <p class="post-excerpt">Una guía paso a paso para estudiar las Escrituras utilizando el método de observación, interpretación y aplicación personal.</p>
+                            <div class="post-footer">
+                                <div class="author-mini">
+                                    <div class="avatar-mini">DG</div>
+                                    <span class="author-mini-name">David Gómez</span>
+                                </div>
+                                <span class="post-date">05 Ago, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Post 2 -->
+                    <article class="post-card">
+                        <div class="post-body">
+                            <div class="post-meta">
+                                <span class="post-category">Vida de Oración</span>
+                                <span class="post-read-time">8 min lectura</span>
+                            </div>
+                            <h3 class="post-title"><a href="#" class="post-link">La Importancia de la Oración de Intercesión en el Hogar</a></h3>
+                            <p class="post-excerpt">Consejos prácticos y fundamento bíblico sobre el rol espiritual de interceder diariamente por los miembros de nuestra familia.</p>
+                            <div class="post-footer">
+                                <div class="author-mini">
+                                    <div class="avatar-mini">ER</div>
+                                    <span class="author-mini-name">Elena Rivas</span>
+                                </div>
+                                <span class="post-date">28 Jul, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Post 3 -->
+                    <article class="post-card">
+                        <div class="post-body">
+                            <div class="post-meta">
+                                <span class="post-category">Doctrina</span>
+                                <span class="post-read-time">10 min lectura</span>
+                            </div>
+                            <h3 class="post-title"><a href="#" class="post-link">El Fundamento de la Gracia Reformada en la Vida Práctica</a></h3>
+                            <p class="post-excerpt">¿Qué significan las Cinco Solas y cómo impactan nuestro comportamiento, decisiones y visión en el día a día?</p>
+                            <div class="post-footer">
+                                <div class="author-mini">
+                                    <div class="avatar-mini">MR</div>
+                                    <span class="author-mini-name">Mateo Rojas</span>
+                                </div>
+                                <span class="post-date">15 Jul, 2026</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="resources-section" id="recursos">
+            <div class="container">
+                <div class="resources-wrapper">
+                    <div class="resources-info">
+                        <span class="section-tag invert">Material Gratuito</span>
+                        <h2 class="section-title">Guías de Discipulado Descargables</h2>
+                        <p class="section-subtitle">Hemos preparado recursos de estudio sistemático y devocionales en PDF listos para imprimir y utilizar individualmente o en grupos pequeños de estudio.</p>
+                        <ul class="resource-list">
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Guía de lectura cronológica de la Biblia (1 año)</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Cuaderno de estudio: Fundamentos de la fe cristiana</span>
+                            </li>
+                            <li>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Plan de estudio grupal para cartas del Apóstol Pablo</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources-cards">
+                        <div class="resource-download-card">
+                            <div class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Guía: Fundamentos de la Fe</h3>
+                            <p>Un manual básico para nuevos creyentes que cubre oración, estudio bíblico y comunión.</p>
+                            <a href="#" class="btn btn-secondary btn-full" download>Descargar Guía (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter & Contact Section -->
+        <section class="contact-section" id="contacto">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-text">
+                        <span class="section-tag">Únete a Nosotros</span>
+                        <h2 class="section-title">Comienza tu Viaje de Crecimiento Espiritual</h2>
+                        <p class="section-subtitle">Suscríbete para recibir notificaciones de nuevas prédicas, artículos del blog y guías de estudio gratuitas directamente en tu correo.</p>
+                        <p class="contact-info-note">Si buscas consejería o deseas unirte a un grupo de discipulado local, escríbenos a través del formulario de contacto.</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <form id="contact-form" class="interactive-form">
+                            <div class="form-group">
+                                <label for="form-name">Nombre completo</label>
+                                <input type="text" id="form-name" placeholder="Ej. Juan Pérez" required>
+                                <span class="error-msg" id="name-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="form-email">Correo electrónico</label>
+                                <input type="email" id="form-email" placeholder="ejemplo@correo.com" required>
+                                <span class="error-msg" id="email-error"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-interest">Interés principal</label>
+                                <select id="form-interest" required>
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="discipulado">Unirme a un grupo de discipulado</option>
+                                    <option value="predicas">Suscripción a prédicas y blog</option>
+                                    <option value="consejeria">Consejería pastoral / Dudas</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                                <span>Enviar Solicitud</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </form>
+                        <div class="form-success-state" id="form-success" aria-hidden="true">
+                            <div class="success-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <h3>¡Solicitud Recibida!</h3>
+                            <p>Gracias por contactarnos. Un miembro de nuestro equipo se comunicará contigo muy pronto.</p>
+                            <button class="btn btn-secondary btn-sm" id="reset-form-btn">Enviar otro mensaje</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span>Discipulado<span class="text-gradient">Bíblico</span></span>
+                </a>
+                <p class="footer-desc">Fomentando un estudio riguroso, devocional e intencional de la Biblia para edificar vidas cristianas sólidas.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Enlaces</h4>
+                <a href="#inicio">Inicio</a>
+                <a href="#predicas">Prédicas</a>
+                <a href="#blog">Estudios</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Recursos</h4>
+                <a href="#recursos">Material de Estudio</a>
+                <a href="#">Planes de Lectura</a>
+                <a href="#">Declaración de Fe</a>
+            </div>
+
+            <div class="footer-contact-info">
+                <h4>Contacto</h4>
+                <p>📍 Comunidad Local & Online</p>
+                <p>✉️ contacto@discipuladobiblico.org</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Discipulado Bíblico. Diseñado con propósito y sana doctrina.</p>
+        </div>
+    </footer>
+
+    <!-- Sermon Modal Player -->
+    <div class="modal" id="sermon-modal" aria-hidden="true" role="dialog">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn" aria-label="Cerrar modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-player-wrapper">
+                <div class="dummy-player">
+                    <div class="player-icon-glow">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                    <span>Reproduciendo Audio del Sermón...</span>
+                    <!-- Simple audio controls mockup -->
+                    <div class="player-controls-mockup">
+                        <div class="progress-bar-mockup">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="time-labels">
+                            <span>0:15</span>
+                            <span id="modal-duration-lbl">42:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-meta">
+                    <span class="tag" id="modal-tag">Colosenses</span>
+                    <span class="date" id="modal-date">02 Ago, 2026</span>
+                </div>
+                <h2 id="modal-title">Caminando por Fe en Tiempos Inciertos</h2>
+                <h4 id="modal-speaker">Pastor David Gómez</h4>
+                <p id="modal-desc" class="modal-desc-txt">Pasajes clave: Hebreos 11. Este estudio detalla la naturaleza de la fe salvadora y de qué manera la confianza inquebrantable en las promesas divinas nos da valor en momentos de adversidad terrenal.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="modal-play-action">Reproducir Audio</button>
+                    <a href="#" class="btn btn-secondary" id="modal-download-notes">Notas del Sermón (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
