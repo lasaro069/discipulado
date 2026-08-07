@@ -1,30 +1,56 @@
 // Mock data for sermons to dynamically populate modal player
-const sermonsData = {
-    1: {
+const getDefaultSermons = () => [
+    {
+        id: "1",
         title: "Caminando por Fe en Tiempos Inciertos",
         speaker: "Pastor David Gómez",
         date: "02 Ago, 2026",
         tag: "Vida Cristiana",
+        category: "vida-cristiana",
+        series: "Serie: Colosenses",
         desc: "Pasaje clave: Hebreos 11. Este estudio detalla la naturaleza de la fe salvadora y de qué manera la confianza inquebrantable en las promesas divinas nos da valor en momentos de adversidad terrenal. Se examina la paciencia y visión de los patriarcas.",
-        duration: "42:00"
+        duration: "42 min"
     },
-    2: {
+    {
+        id: "2",
         title: "La Soberanía de Dios y el Sufrimiento",
         speaker: "Dr. Mateo Rojas",
         date: "26 Jul, 2026",
         tag: "Teología",
+        category: "teologia",
+        series: "Doctrina",
         desc: "Pasaje clave: Libro de Job. Analizamos las profundas lecciones sobre la soberanía incomprensible de Dios, la futilidad del juicio apresurado y el consuelo definitivo de descansar en el perfecto y sabio carácter de nuestro Creador.",
-        duration: "55:00"
+        duration: "55 min"
     },
-    3: {
+    {
+        id: "3",
         title: "El Pan de Vida que Sacia el Alma",
         speaker: "Pastor David Gómez",
         date: "19 Jul, 2026",
         tag: "Evangelios",
+        category: "evangelios",
+        series: "Evangelio de Juan",
         desc: "Pasaje clave: Juan 6:22-59. Jesús se presenta a sí mismo no como un proveedor terrenal de necesidades temporales, sino como el pan espiritual eterno enviado por el Padre, demandando entrega y fe de parte de Sus discípulos.",
-        duration: "38:00"
+        duration: "38 min"
     }
+];
+
+const loadSermonsData = () => {
+    let sermons = localStorage.getItem('sermons');
+    if (!sermons) {
+        sermons = getDefaultSermons();
+        localStorage.setItem('sermons', JSON.stringify(sermons));
+    } else {
+        sermons = JSON.parse(sermons);
+    }
+    const dataMap = {};
+    sermons.forEach(s => {
+        dataMap[s.id] = s;
+    });
+    return dataMap;
 };
+
+let sermonsData = loadSermonsData();
 
 document.addEventListener('DOMContentLoaded', () => {
     
@@ -78,10 +104,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
+    // DYNAMIC SERMONS RENDER
+    // ==========================================
+    const sermonsGrid = document.getElementById('sermons-grid');
+
+    const renderSermonsGrid = () => {
+        if (!sermonsGrid) return;
+        sermonsGrid.innerHTML = '';
+        
+        Object.values(sermonsData).forEach(s => {
+            const card = document.createElement('article');
+            card.className = 'sermon-card';
+            card.setAttribute('data-category', s.category);
+            
+            card.innerHTML = `
+                <div class="sermon-img-wrapper">
+                    <div class="sermon-badge-overlay">${s.series || ''}</div>
+                    <button class="play-overlay-btn" data-sermon="${s.id}" aria-label="Escuchar prédica">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                </div>
+                <div class="sermon-body">
+                    <div class="sermon-meta">
+                        <span class="sermon-tag-lbl">${s.tag}</span>
+                        <span class="sermon-date">${s.date}</span>
+                    </div>
+                    <h3 class="sermon-title">${s.title}</h3>
+                    <p class="sermon-desc">${s.desc}</p>
+                    <div class="sermon-footer">
+                        <span class="sermon-speaker">${s.speaker}</span>
+                        <span class="sermon-duration">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg> ${s.duration}
+                        </span>
+                    </div>
+                </div>
+            `;
+            sermonsGrid.appendChild(card);
+        });
+    };
+
+    renderSermonsGrid();
+
+    // ==========================================
     // SERMONS CATEGORY FILTER
     // ==========================================
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const sermonCards = document.querySelectorAll('.sermon-card');
 
     filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -90,6 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.add('active');
 
             const filterValue = btn.getAttribute('data-filter');
+            const sermonCards = document.querySelectorAll('.sermon-card');
 
             sermonCards.forEach(card => {
                 const category = card.getAttribute('data-category');
@@ -115,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const sermonModal = document.getElementById('sermon-modal');
     const modalCloseBtn = document.getElementById('modal-close-btn');
     const modalOverlay = document.getElementById('modal-overlay');
-    const playButtons = document.querySelectorAll('[data-sermon]');
     
     // Modal elements to populate
     const modalTitle = document.getElementById('modal-title');
@@ -150,12 +220,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    playButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            // Find closest sermon id attribute
-            const sermonId = btn.getAttribute('data-sermon');
+    // Use event delegation for play buttons
+    document.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-sermon]');
+        if (playBtn) {
+            const sermonId = playBtn.getAttribute('data-sermon');
             openModal(sermonId);
-        });
+        }
     });
 
     modalCloseBtn.addEventListener('click', closeModal);

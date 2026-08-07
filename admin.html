@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de Administración del portal de discipulado.">
+    <title>Administración | Discipulado Bíblico</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- Nav header matching landing style -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                <span>Panel<span class="text-gradient">Administrativo</span></span>
+            </a>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Cambiar tema">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <a href="index.html" class="btn btn-secondary btn-sm">Volver al Sitio</a>
+                <button class="btn btn-primary btn-sm hidden" id="logout-btn">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="container">
+            
+            <!-- Login View -->
+            <section class="admin-login-view" id="login-view">
+                <div class="login-card">
+                    <span class="badge">Acceso Seguro</span>
+                    <h2>Iniciar Sesión</h2>
+                    <p class="login-instruction">Introduce tus credenciales administrativas para gestionar el contenido del sitio.</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Usuario</label>
+                            <input type="text" id="username" placeholder="admin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                        <span class="error-msg" id="login-error-msg"></span>
+                        <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
+                    </form>
+                    
+                    <div class="credentials-hint">
+                        <p><strong>Nota:</strong> Las credenciales de demostración son:</p>
+                        <p>Usuario: <code>admin</code> | Contraseña: <code>admin</code></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard View (Hidden by default) -->
+            <section class="admin-dashboard-view hidden" id="dashboard-view">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Gestión de Contenido</h1>
+                        <p class="dashboard-subtitle">Administra las prédicas y sermones expuestos en la página de inicio.</p>
+                    </div>
+                    <button class="btn btn-primary" id="add-sermon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Agregar Prédica</span>
+                    </button>
+                </div>
+
+                <!-- Live Statistics Mini Grid -->
+                <div class="stats-mini-grid">
+                    <div class="stat-card">
+                        <span class="stat-card-title">Total de Prédicas</span>
+                        <span class="stat-card-value" id="stat-total-sermons">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-card-title">Vida Cristiana</span>
+                        <span class="stat-card-value" id="stat-cat-cristiana">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-card-title">Teología</span>
+                        <span class="stat-card-value" id="stat-cat-teologia">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-card-title">Evangelios</span>
+                        <span class="stat-card-value" id="stat-cat-evangelios">0</span>
+                    </div>
+                </div>
+
+                <!-- CRUD Sermons Table -->
+                <div class="table-container">
+                    <table class="crud-table" id="sermons-table">
+                        <thead>
+                            <tr>
+                                <th>Prédica / Serie</th>
+                                <th>Predicador</th>
+                                <th>Fecha / Duración</th>
+                                <th>Categoría</th>
+                                <th style="text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sermons-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Sermon Form Modal (Create & Update) -->
+    <div class="modal" id="sermon-form-modal" aria-hidden="true" role="dialog">
+        <div class="modal-overlay" id="sermon-form-overlay"></div>
+        <div class="modal-content admin-modal-content">
+            <button class="modal-close" id="form-modal-close-btn" aria-label="Cerrar modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="admin-modal-body">
+                <h2 id="modal-form-title">Agregar Nueva Prédica</h2>
+                <p class="admin-modal-desc">Ingresa los detalles para exponer este sermón en la landing page principal.</p>
+                
+                <form id="sermon-crud-form">
+                    <input type="hidden" id="crud-id">
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="crud-title">Título de la prédica</label>
+                            <input type="text" id="crud-title" placeholder="Ej. El Fruto del Espíritu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crud-speaker">Nombre del Predicador</label>
+                            <input type="text" id="crud-speaker" placeholder="Ej. Pastor Juan Valera" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="crud-series">Serie / Pasaje principal</label>
+                            <input type="text" id="crud-series" placeholder="Ej. Serie: Gálatas" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crud-date">Fecha de exposición</label>
+                            <input type="text" id="crud-date" placeholder="Ej. 15 Ago, 2026" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crud-duration">Duración</label>
+                            <input type="text" id="crud-duration" placeholder="Ej. 45 min" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="crud-tag">Etiqueta de visualización</label>
+                            <input type="text" id="crud-tag" placeholder="Ej. Vida Cristiana o Teología" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crud-category">Categoría (Filtro)</label>
+                            <select id="crud-category" required>
+                                <option value="" disabled selected>Selecciona categoría</option>
+                                <option value="vida-cristiana">Vida Cristiana</option>
+                                <option value="teologia">Teología</option>
+                                <option value="evangelios">Evangelios</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crud-desc">Descripción del sermón / Pasajes clave</label>
+                        <textarea id="crud-desc" rows="4" placeholder="Pasajes clave: Gálatas 5:22... Este estudio detalla..." required></textarea>
+                    </div>
+
+                    <div class="modal-actions" style="margin-top: 2rem;">
+                        <button type="button" class="btn btn-secondary" id="form-modal-cancel-btn">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="form-modal-submit-btn">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin JS logic -->
+    <script src="admin.js"></script>
+</body>
+</html>
